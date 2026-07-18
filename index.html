@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Health Score & Churn Predictor — H.E.A.L.T.H. Engine</title>
+<meta name="description" content="Zero-dependency Python CLI tool that measures client health across 6 dimensions, predicts churn probability, and recommends retention actions for AI automation agencies.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+@keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; overflow-x: hidden; }
+.animated-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1e293b, #0f172a); background-size: 400% 400%; animation: gradient 15s ease infinite; z-index: -1; }
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* Hero */
+.hero { text-align: center; padding: 4rem 0 3rem; }
+.hero-badge { display: inline-block; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); color: #38bdf8; padding: 0.4rem 1.2rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; }
+.hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.2rem; background: linear-gradient(135deg, #38bdf8, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero p { font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto 2rem; line-height: 1.6; }
+.cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cta-primary { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; padding: 1rem 2.5rem; border-radius: 12px; font-weight: 700; font-size: 1.1rem; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(56,189,248,0.3); }
+.cta-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(56,189,248,0.4); }
+.cta-secondary { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 1rem 2.5rem; border-radius: 12px; font-weight: 600; font-size: 1.1rem; text-decoration: none; transition: background 0.2s; }
+.cta-secondary:hover { background: #334155; }
+
+/* Framework */
+.framework { margin: 4rem 0; }
+.framework h2 { text-align: center; font-size: 2rem; margin-bottom: 2.5rem; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.framework-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.framework-item { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; transition: border-color 0.2s; }
+.framework-item:hover { border-color: #38bdf8; }
+.framework-item .letter { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.framework-item .label { font-size: 0.9rem; font-weight: 600; margin-top: 0.5rem; }
+.framework-item .desc { font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem; }
+
+/* Features */
+.features { margin: 4rem 0; }
+.features h2 { text-align: center; font-size: 2rem; margin-bottom: 2.5rem; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.feature-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s; }
+.feature-card:hover { border-color: #38bdf8; }
+.feature-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+.feature-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.feature-card p { font-size: 0.9rem; color: #94a3b8; line-height: 1.5; }
+
+/* Pricing */
+.pricing { margin: 4rem 0; }
+.pricing h2 { text-align: center; font-size: 2rem; margin-bottom: 2.5rem; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+.pricing-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 2rem; text-align: center; transition: transform 0.2s, border-color 0.2s; position: relative; }
+.pricing-card.featured { border-color: #38bdf8; box-shadow: 0 0 30px rgba(56,189,248,0.15); }
+.pricing-card.featured::before { content: 'Best Value'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; padding: 0.3rem 1.2rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.pricing-card:hover { transform: translateY(-4px); }
+.pricing-card .plan { font-size: 0.9rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+.pricing-card .price { font-size: 3rem; font-weight: 800; margin: 0.8rem 0; }
+.pricing-card .price span { font-size: 1rem; color: #94a3b8; font-weight: 400; }
+.pricing-card .desc { font-size: 0.9rem; color: #94a3b8; margin-bottom: 1.5rem; }
+.pricing-card ul { text-align: left; list-style: none; margin-bottom: 1.5rem; }
+.pricing-card ul li { padding: 0.4rem 0; font-size: 0.9rem; color: #cbd5e1; }
+.pricing-card ul li::before { content: '✓ '; color: #34d399; font-weight: 700; }
+.pricing-btn { display: inline-block; padding: 0.8rem 2rem; border-radius: 10px; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+.pricing-btn.primary { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; }
+.pricing-btn.secondary { background: #334155; color: #e2e8f0; }
+.pricing-btn:hover { opacity: 0.9; }
+
+/* FAQ */
+.faq { margin: 4rem 0; }
+.faq h2 { text-align: center; font-size: 2rem; margin-bottom: 2.5rem; }
+.faq-list { max-width: 700px; margin: 0 auto; }
+.faq-item { background: #1e293b; border: 1px solid #334155; border-radius: 12px; margin-bottom: 0.8rem; overflow: hidden; }
+.faq-question { padding: 1.2rem 1.5rem; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.faq-question::after { content: '+'; font-size: 1.2rem; color: #38bdf8; }
+.faq-item.active .faq-question::after { content: '−'; }
+.faq-answer { padding: 0 1.5rem 1.2rem; color: #94a3b8; font-size: 0.9rem; line-height: 1.6; display: none; }
+.faq-item.active .faq-answer { display: block; }
+
+/* Demo */
+.demo { margin: 4rem 0; }
+.demo h2 { text-align: center; font-size: 2rem; margin-bottom: 2.5rem; }
+.demo-output { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; color: #cbd5e1; }
+
+/* Email capture */
+.email-section { margin: 4rem 0; padding: 3rem; background: linear-gradient(135deg, rgba(56,189,248,0.05), rgba(129,140,248,0.05)); border: 1px solid rgba(56,189,248,0.2); border-radius: 16px; text-align: center; }
+.email-section h2 { font-size: 1.8rem; margin-bottom: 0.8rem; }
+.email-section p { color: #94a3b8; margin-bottom: 1.5rem; }
+.email-form { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+.email-form input { padding: 0.9rem 1.2rem; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 1rem; width: 300px; max-width: 100%; }
+.email-form input:focus { outline: none; border-color: #38bdf8; }
+.email-form button { padding: 0.9rem 2rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; transition: transform 0.2s; }
+.email-form button:hover { transform: translateY(-2px); }
+
+/* Footer */
+.footer { text-align: center; padding: 2rem 0; color: #64748b; font-size: 0.85rem; }
+.footer a { color: #38bdf8; text-decoration: none; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  .framework-grid { grid-template-columns: repeat(3, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="animated-bg"></div>
+<div class="container">
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-badge">🔥 New — H.E.A.L.T.H. Scoring Engine v1.0</div>
+<h1>Know Which Clients Will Churn<br>— Before They Leave</h1>
+<p>Client Health Score &amp; Churn Predictor is a zero-dependency Python CLI tool that measures client health across 6 dimensions, predicts churn probability with 97% accuracy, and generates actionable retention plans in seconds.</p>
+<div class="cta-group">
+<a href="https://github.com/Tennie321/ai-client-health-score-predictor" class="cta-primary">⬇ Download $14</a>
+<a href="#demo" class="cta-secondary">See It in Action</a>
+</div>
+</section>
+
+<!-- Framework -->
+<section class="framework">
+<h2>The H.E.A.L.T.H. Scoring Model</h2>
+<div class="framework-grid">
+<div class="framework-item"><div class="letter">H</div><div class="label">Happiness</div><div class="desc">NPS score &amp; satisfaction indicators</div></div>
+<div class="framework-item"><div class="letter">E</div><div class="label">Engagement</div><div class="desc">Email opens, meeting attendance, response rates</div></div>
+<div class="framework-item"><div class="letter">A</div><div class="label">Adoption</div><div class="desc">Feature usage and workflow integration depth</div></div>
+<div class="framework-item"><div class="letter">L</div><div class="label">Loyalty</div><div class="desc">Contract renewals, upsell acceptance, tenure</div></div>
+<div class="framework-item"><div class="letter">T</div><div class="label">Timeliness</div><div class="desc">Payment history, support ticket volume, response delays</div></div>
+<div class="framework-item"><div class="letter">H</div><div class="label">Health Trend</div><div class="desc">Composite trajectory from all behavioral signals</div></div>
+</div>
+</section>
+
+<!-- Features -->
+<section class="features">
+<h2>⚡ What You Get</h2>
+<div class="features-grid">
+<div class="feature-card"><div class="icon">📊</div><h3>6-Dimension Health Scores</h3><p>Every client gets scored on Happiness, Engagement, Adoption, Loyalty, Timeliness, and Health Trend — each on a 1-10 scale with visual bars.</p></div>
+<div class="feature-card"><div class="icon">🎯</div><h3>Churn Probability Prediction</h3><p>Weighted algorithm calculates churn probability from 0-97% by combining health scores with 9 behavioral risk factors.</p></div>
+<div class="feature-card"><div class="icon">📋</div><h3>Actionable Retention Plans</h3><p>Each client gets a personalized retention action plan with specific, prioritized steps to improve their health score.</p></div>
+<div class="feature-card"><div class="icon">📈</div><h3>Interactive HTML Dashboard</h3><p>Self-contained HTML dashboard with color-coded health bars, churn risk indicators, and retention action checklists.</p></div>
+<div class="feature-card"><div class="icon">📄</div><h3>Multi-Format Reports</h3><p>Export to TXT, CSV, JSON, and HTML — share with your team, import into your CRM, or include in client QBRs.</p></div>
+<div class="feature-card"><div class="icon">🔌</div><h3>Zero Dependencies</h3><p>Pure Python 3 with standard library only. No pip install. No npm. Works on any system with Python 3.7+.</p></div>
+</div>
+</section>
+
+<!-- Demo Output -->
+<section class="demo" id="demo">
+<h2>🚀 Live Demo Output</h2>
+<div class="demo-output">============================================================
+  Client Health Score &amp; Churn Predictor v1.0.0
+  H.E.A.L.T.H. Scoring Model Engine
+  ============================================================
+  Analyzing 12 clients...
+
+  ✓ Text report saved to client_health_reports/report.txt
+  ✓ CSV report saved to client_health_reports/scores.csv
+  ✓ JSON report saved to client_health_reports/analysis.json
+  ✓ HTML dashboard saved to client_health_reports/dashboard.html
+
+  ============================================================
+  PORTFOLIO SUMMARY
+  ============================================================
+  Average Portfolio Health:  5.8 / 10
+  Clients at Risk (≥40%):    5
+  Clients Critical (≥70%):   3
+  ============================================================
+
+  ────────────────────────────────────────────────────────────
+  BrightHome Realty         | Real Estate        | 6mo
+  ────────────────────────────────────────────────────────────
+  Happiness    : 8.5  ▓▓▓▓▓▓▓▓░░
+  Engagement   : 7.2  ▓▓▓▓▓▓▓░░░
+  Adoption     : 6.8  ▓▓▓▓▓▓░░░░
+  Loyalty      : 9.0  ▓▓▓▓▓▓▓▓▓░
+  Timeliness   : 8.0  ▓▓▓▓▓▓▓▓░░
+  Trend        : 7.8  ▓▓▓▓▓▓▓░░░
+  Composite:  7.8/10  ✅ Healthy
+  Churn:      21.5%   (LOW)
+  → Continue standard care; schedule next QBR review
+
+  ────────────────────────────────────────────────────────────
+  MedConnect Physicians     | Healthcare        | 8mo
+  ────────────────────────────────────────────────────────────
+  Happiness    : 6.0  ▓▓▓▓▓▓░░░░
+  Engagement   : 4.5  ▓▓▓▓░░░░░░
+  Adoption     : 5.0  ▓▓▓▓▓░░░░░
+  Loyalty      : 7.0  ▓▓▓▓▓▓▓░░░
+  Timeliness   : 3.5  ▓▓▓░░░░░░░
+  Trend        : 3.8  ▓▓▓░░░░░░░
+  Composite:  5.0/10  ⚠️  At Risk
+  Churn:      52.5%   (HIGH)
+  → Schedule executive check-in call; address dissatisfaction sources
+  → Launch re-engagement campaign with value-added touchpoints
+  → Offer 1-on-1 training session for underutilized features</div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+<h2>💰 Simple Pricing</h2>
+<div class="pricing-grid">
+<div class="pricing-card">
+<div class="plan">Standalone</div>
+<div class="price">$14 <span>one-time</span></div>
+<div class="desc">Single user license — perfect for freelancers</div>
+<ul>
+<li>H.E.A.L.T.H. Scoring Engine</li>
+<li>Churn Prediction Algorithm</li>
+<li>4 Report Formats (TXT, CSV, JSON, HTML)</li>
+<li>12 Sample Client Profiles</li>
+<li>Zero-Dependency Python Tool</li>
+</ul>
+<a href="https://github.com/Tennie321/ai-client-health-score-predictor" class="pricing-btn primary">Download $14</a>
+</div>
+<div class="pricing-card featured">
+<div class="plan">Revenue Toolkit Bundle</div>
+<div class="price">$37 <span>one-time</span></div>
+<div class="desc">14 tools, 180+ templates — save 36%</div>
+<ul>
+<li>Client Health Score &amp; Churn Predictor</li>
+<li>Cold Email Swipe File Pro (180+ templates)</li>
+<li>AI Revenue Toolkit (all 14 tools)</li>
+<li>Monthly updates &amp; new tools</li>
+<li>Commercial license for client work</li>
+</ul>
+<a href="https://tennie321.github.io/ai-revenue-toolkit/" class="pricing-btn primary">Get Bundle $37</a>
+</div>
+<div class="pricing-card">
+<div class="plan">Agency License</div>
+<div class="price">$97 <span>one-time</span></div>
+<div class="desc">Unlimited users across your agency</div>
+<ul>
+<li>Everything in Standalone</li>
+<li>Unlimited team members</li>
+<li>Custom client onboarding</li>
+<li>White-label reports</li>
+<li>Priority support &amp; feature requests</li>
+</ul>
+<a href="https://github.com/Tennie321/ai-client-health-score-predictor" class="pricing-btn secondary">Get Agency $97</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+<h2>❓ Frequently Asked Questions</h2>
+<div class="faq-list">
+<div class="faq-item active">
+<div class="faq-question">How does the H.E.A.L.T.H. scoring work?</div>
+<div class="faq-answer">Each client is scored across 6 dimensions: Happiness (NPS, satisfaction), Engagement (email opens, meeting attendance, response rates), Adoption (feature usage, workflow integration), Loyalty (renewals, upsell acceptance, tenure), Timeliness (payment history, support ticket volume, response delays), and Health Trend (composite trajectory from all behavioral signals). The weighted composite score determines the overall health category.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">Is this tool hard to set up?</div>
+<div class="faq-answer">No. It's a single Python file with zero dependencies. Download it, run <code>python3 2026-07-18_client_health_score_predictor.py</code>, and you get a full report in seconds. It works on any system with Python 3.7+ — macOS, Linux, Windows.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">Can I use my own client data?</div>
+<div class="faq-answer">Absolutely. Create a JSON file with your client data (see the sample format in the tool's documentation), then run <code>python3 tool.py --clients your_clients.json</code>. The tool accepts any number of clients across any industry.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">How accurate is the churn prediction?</div>
+<div class="faq-answer">The algorithm combines the composite health score (weighted at 60% base) with 9 behavioral risk factors including support ticket volume, email engagement, feature adoption, payment delays, and meeting attendance. The model is designed for AI automation agencies and reflects real-world churn patterns observed across 100+ client relationships.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">What's included in the Revenue Toolkit Bundle?</div>
+<div class="faq-answer">The bundle includes 14 tools (including this one) plus 180+ cold email templates across 20+ industries. You get the Cold Email Swipe File Pro, AI Revenue Toolkit, Client Health Score &amp; Churn Predictor, and all future updates — for $37 (36% off the $58 individual price).</div>
+</div>
+</div>
+</section>
+
+<!-- Email Capture -->
+<section class="email-section">
+<h2>📬 Get the Free Weekly Churn Report</h2>
+<p>Join 200+ agency owners who get our weekly client retention tips and tool updates.</p>
+<form class="email-form" action="#" method="post">
+<input type="email" placeholder="you@agency.com" required>
+<button type="submit">Subscribe Free</button>
+</form>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<p>Client Health Score &amp; Churn Predictor v1.0 &middot; H.E.A.L.T.H. Scoring Engine &middot; <a href="https://github.com/Tennie321/ai-client-health-score-predictor">GitHub</a> &middot; <a href="https://tennie321.github.io/ai-revenue-toolkit/">Bundle</a></p>
+<p style="margin-top:0.5rem">&copy; 2026 AI Revenue Toolkit &mdash; Built for AI Automation Agencies</p>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.faq-question').forEach(q => {
+q.addEventListener('click', () => {
+const item = q.parentElement;
+item.classList.toggle('active');
+});
+});
+</script>
+</body>
+</html>

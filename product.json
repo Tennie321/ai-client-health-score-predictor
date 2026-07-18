@@ -1,0 +1,35 @@
+{
+    "name": "Client Health Score & Churn Predictor",
+    "version": "1.0.0",
+    "date": "2026-07-18",
+    "type": "python_tool",
+    "framework": "H.E.A.L.T.H. Scoring Model",
+    "description": "Zero-dependency Python CLI tool that measures client health across 6 dimensions (Happiness, Engagement, Adoption, Loyalty, Timeliness, Health Trend), predicts churn probability, and recommends retention actions. Generates text reports, CSV, JSON, and an interactive HTML dashboard.",
+    "files": [
+        "2026-07-18_client_health_score_predictor.py",
+        "client_health_reports/client_health_report.txt",
+        "client_health_reports/client_health_scores.csv",
+        "client_health_reports/client_health_analysis.json",
+        "client_health_reports/client_health_dashboard.html"
+    ],
+    "pricing": {
+        "standalone_usd": 14,
+        "bundle_usd": 37,
+        "agency_license_usd": 97,
+        "bundle_savings": "36% off $58 individual"
+    },
+    "use_cases": [
+        "Agency client retention management",
+        "Quarterly business reviews with data",
+        "Churn risk early warning system",
+        "Client success team prioritization",
+        "Upsell opportunity identification"
+    ],
+    "usage": "python3 2026-07-18_client_health_score_predictor.py [optional_custom_clients.json]",
+    "outputs": {
+        "txt_report": "client_health_reports/client_health_report.txt",
+        "csv_export": "client_health_reports/client_health_scores.csv",
+        "json_analysis": "client_health_reports/client_health_analysis.json",
+        "html_dashboard": "client_health_reports/client_health_dashboard.html"
+    }
+}
